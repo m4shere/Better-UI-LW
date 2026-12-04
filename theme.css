@@ -1,0 +1,1216 @@
+/* ==========================================================================
+   Better UI (better-ui-lw) — v1.0.0
+   Pure-black Noir canvas + Apple Music iOS Liquid Glass + Spotify Clean Shell
+   Target: LastWave Desktop 3.0+ (apiVersion: 1)
+   ========================================================================== */
+
+/* ---------- 1. Variant Tokens ---------- */
+
+:root,
+:root[data-lw-theme-variant="noir"],
+:root[data-bui-skin="noir"] {
+  color-scheme: dark;
+
+  --lw-bg: #000000;
+  --lw-bg-deep: #000000;
+  --lw-bg-base: #000000;
+  --lw-glass-veil: #000000;
+  --lw-surface: #0d0d0f;
+  --lw-surface-raised: #1c1c1e;
+  --lw-bg-elevated: #1c1c1e;
+  --lw-surface-overlay: #2c2c2e;
+
+  --lw-panel-translucent: rgba(20, 20, 23, 0.86);
+  --lw-dock-translucent: rgba(0, 0, 0, 0.90);
+  --lw-rail-translucent: rgba(14, 14, 17, 0.88);
+
+  --lw-outline: rgba(255, 255, 255, 0.12);
+  --lw-outline-soft: rgba(255, 255, 255, 0.08);
+  --lw-divider: rgba(255, 255, 255, 0.08);
+
+  --lw-text-primary: #ffffff;
+  --lw-text-secondary: #8e8e93;
+  --lw-text-tertiary: rgba(255, 255, 255, 0.54);
+
+  --lw-accent: #ffffff;
+  --lw-on-accent: #000000;
+  --lw-accent-ink: #ffffff;
+  --lw-accent-subtle: rgba(255, 255, 255, 0.12);
+  --lw-focus-ring: rgba(255, 255, 255, 0.72);
+
+  --lw-wash-hover: rgba(255, 255, 255, 0.06);
+  --lw-wash-pressed: rgba(255, 255, 255, 0.12);
+
+  --lw-control-fill: rgba(255, 255, 255, 0.06);
+  --lw-control-fill-hover: rgba(255, 255, 255, 0.10);
+  --lw-control-stroke: rgba(255, 255, 255, 0.09);
+  --lw-control-stroke-bottom: rgba(255, 255, 255, 0.14);
+  --lw-card-fill: rgba(255, 255, 255, 0.038);
+  --lw-card-fill-secondary: rgba(255, 255, 255, 0.022);
+  --lw-card-stroke: rgba(255, 255, 255, 0.08);
+
+  --lw-success: #30d158;
+  --lw-warn: #ffd60a;
+  --lw-danger: #ff453a;
+
+  --lw-shadow-lift: 0 8px 24px rgba(0, 0, 0, 0.55);
+  --lw-shadow-artwork: 0 24px 60px -16px rgba(0, 0, 0, 0.82);
+  --lw-shadow-panel: -14px 0 42px rgba(0, 0, 0, 0.65);
+  --lw-shadow-flyout: 0 18px 46px -12px rgba(0, 0, 0, 0.78);
+  --lw-shadow-modal: 0 28px 72px -16px rgba(0, 0, 0, 0.85);
+  --lw-shadow-transport: 0 4px 16px rgba(0, 0, 0, 0.45);
+
+  --lw-scrollbar-thumb: rgba(255, 255, 255, 0.22);
+  --lw-scrollbar-track: transparent;
+
+  --lw-font-family: "Segoe UI Variable Text", "Segoe UI", -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  --lw-font-display: "Segoe UI Variable Display", "Segoe UI Variable Text", "Segoe UI", -apple-system, system-ui, sans-serif;
+  --lw-titlebar-h: 52px;
+  --lw-dock-h: 82px;
+  --lw-rail-collapsed: 64px;
+  --lw-rail-expanded: 224px;
+  --lw-track-row-h: 54px;
+  --lw-context-panel-w: 368px;
+
+  /* Theme-private liquid glass & Noir tokens */
+  --bui-art-rgb: 90 90 96;
+  --bui-art-rgb-2: 54 54 60;
+  --bui-panel-bg:
+    linear-gradient(165deg, rgba(255, 255, 255, 0.042), rgba(255, 255, 255, 0.008) 55%),
+    rgba(16, 16, 19, 0.86);
+  --bui-stage-bg: #0d0d0f;
+  --bui-chrome-bg: rgba(0, 0, 0, 0.86);
+  --bui-dock-bg:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.03), transparent 48%),
+    rgba(0, 0, 0, 0.90);
+  --bui-glass:
+    linear-gradient(165deg, rgba(255, 255, 255, 0.055), rgba(255, 255, 255, 0.014) 55%),
+    rgba(18, 18, 22, 0.56);
+  --bui-glass-strong:
+    linear-gradient(165deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0.012) 55%),
+    rgba(20, 20, 23, 0.95);
+  --bui-glass-border: rgba(255, 255, 255, 0.09);
+  --bui-glass-border-strong: rgba(255, 255, 255, 0.16);
+  --bui-glass-highlight: inset 0 0.5px 0 rgba(255, 255, 255, 0.30);
+  --bui-glass-highlight-soft: inset 0 0.5px 0 rgba(255, 255, 255, 0.14);
+  --bui-blur: 24px;
+  --bui-sat: 160%;
+  --bui-pane-radius: 14px;
+  --bui-pane-gap: 8px;
+  --bui-play-bg: #ffffff;
+  --bui-play-fg: #000000;
+  --bui-seek-fill: #ffffff;
+  --bui-active-dot: #ffffff;
+  --bui-ambient-opacity: 0;
+
+  accent-color: var(--lw-accent);
+}
+
+:root[data-lw-theme-variant="liquid"],
+:root[data-bui-skin="liquid"] {
+  --lw-bg: #040406;
+  --lw-bg-deep: #000000;
+  --lw-bg-base: #040406;
+  --lw-surface: #0e0e12;
+  --lw-surface-raised: #1e1e24;
+  --lw-surface-overlay: #2c2c34;
+  --lw-panel-translucent: rgba(22, 22, 28, 0.56);
+  --lw-dock-translucent: rgba(16, 16, 22, 0.58);
+  --lw-rail-translucent: rgba(18, 18, 24, 0.48);
+
+  --bui-panel-bg:
+    linear-gradient(165deg, rgba(255, 255, 255, 0.095), rgba(255, 255, 255, 0.022) 52%),
+    rgba(18, 18, 24, 0.50);
+  --bui-stage-bg:
+    linear-gradient(165deg, rgba(255, 255, 255, 0.032), rgba(255, 255, 255, 0.005) 45%),
+    rgba(12, 12, 16, 0.68);
+  --bui-chrome-bg: rgba(8, 8, 12, 0.52);
+  --bui-dock-bg:
+    linear-gradient(165deg, rgba(255, 255, 255, 0.085), rgba(255, 255, 255, 0.018) 58%),
+    rgba(18, 18, 24, 0.56);
+  --bui-glass:
+    linear-gradient(165deg, rgba(255, 255, 255, 0.10), rgba(255, 255, 255, 0.024) 55%),
+    rgba(22, 22, 28, 0.48);
+  --bui-glass-strong:
+    linear-gradient(165deg, rgba(255, 255, 255, 0.075), rgba(255, 255, 255, 0.018) 55%),
+    rgba(22, 22, 27, 0.92);
+  --bui-glass-border: rgba(255, 255, 255, 0.15);
+  --bui-glass-border-strong: rgba(255, 255, 255, 0.24);
+  --bui-glass-highlight: inset 0 0.5px 0 rgba(255, 255, 255, 0.48), inset 0 -0.5px 0 rgba(255, 255, 255, 0.08);
+  --bui-glass-highlight-soft: inset 0 0.5px 0 rgba(255, 255, 255, 0.28);
+  --bui-blur: 32px;
+  --bui-sat: 185%;
+  --bui-pane-radius: 18px;
+  --bui-ambient-opacity: 1;
+}
+
+:root[data-lw-theme-variant="spotify"],
+:root[data-bui-skin="spotify"] {
+  --lw-bg: #000000;
+  --lw-bg-deep: #000000;
+  --lw-surface: #121212;
+  --lw-surface-raised: #242424;
+  --lw-bg-elevated: #242424;
+  --lw-surface-overlay: #2a2a2a;
+  --lw-panel-translucent: rgba(18, 18, 18, 0.92);
+  --lw-dock-translucent: rgba(0, 0, 0, 0.95);
+  --lw-rail-translucent: #121212;
+
+  --lw-text-primary: #ffffff;
+  --lw-text-secondary: #b3b3b3;
+  --lw-text-tertiary: #7f7f7f;
+
+  --lw-accent: #1ED760;
+  --lw-on-accent: #000000;
+  --lw-accent-ink: #1ED760;
+  --lw-accent-subtle: rgba(30, 215, 96, 0.14);
+  --lw-focus-ring: rgba(30, 215, 96, 0.8);
+  --lw-success: #1ED760;
+
+  --bui-panel-bg: #121212;
+  --bui-stage-bg: #121212;
+  --bui-chrome-bg: #000000;
+  --bui-dock-bg: rgba(0, 0, 0, 0.96);
+  --bui-glass-border: rgba(255, 255, 255, 0.065);
+  --bui-glass-border-strong: rgba(255, 255, 255, 0.13);
+  --bui-glass-highlight: inset 0 0.5px 0 rgba(255, 255, 255, 0.14);
+  --bui-glass-highlight-soft: inset 0 0.5px 0 rgba(255, 255, 255, 0.08);
+  --bui-blur: 18px;
+  --bui-sat: 140%;
+  --bui-pane-radius: 12px;
+  --bui-play-bg: #ffffff;
+  --bui-play-fg: #000000;
+  --bui-seek-fill: #ffffff;
+  --bui-active-dot: #1ED760;
+}
+
+:root[data-lw-theme-variant="obsidian"],
+:root[data-bui-skin="obsidian"] {
+  --lw-bg: #000000;
+  --lw-bg-deep: #000000;
+  --lw-surface: #050507;
+  --lw-surface-raised: #121215;
+  --lw-bg-elevated: #121215;
+  --lw-surface-overlay: #1d1d22;
+  --lw-panel-translucent: rgba(8, 8, 10, 0.94);
+  --lw-dock-translucent: #000000;
+  --lw-rail-translucent: #050507;
+
+  --bui-panel-bg: #070709;
+  --bui-stage-bg: #050507;
+  --bui-chrome-bg: #000000;
+  --bui-dock-bg: #000000;
+  --bui-glass-strong: rgba(14, 14, 17, 0.98);
+  --bui-glass-border: rgba(255, 255, 255, 0.08);
+  --bui-glass-border-strong: rgba(255, 255, 255, 0.14);
+  --bui-glass-highlight: inset 0 0.5px 0 rgba(255, 255, 255, 0.16);
+  --bui-glass-highlight-soft: inset 0 0.5px 0 rgba(255, 255, 255, 0.08);
+  --bui-blur: 14px;
+  --bui-sat: 130%;
+  --bui-pane-radius: 14px;
+}
+
+/* Disable blur when user toggles Liquid Glass off or enables Performance Mode */
+:root[data-bui-glass="off"],
+:root[data-performance="true"] {
+  --bui-blur: 0px;
+  --bui-sat: 100%;
+  --bui-panel-bg: #111114;
+  --bui-stage-bg: #0d0d0f;
+  --bui-chrome-bg: #000000;
+  --bui-dock-bg: #000000;
+  --bui-glass: #161619;
+  --bui-glass-strong: #18181c;
+  --bui-ambient-opacity: 0;
+}
+
+:root[data-bui-glass="off"][data-bui-skin="spotify"],
+:root[data-performance="true"][data-lw-theme-variant="spotify"] {
+  --bui-panel-bg: #121212;
+  --bui-stage-bg: #121212;
+}
+
+:root[data-bui-glass="off"][data-bui-skin="obsidian"],
+:root[data-performance="true"][data-lw-theme-variant="obsidian"] {
+  --bui-panel-bg: #050507;
+  --bui-stage-bg: #050507;
+}
+
+/* ---------- 2. Outer Shell & Ambient Liquid Glass Layer ---------- */
+
+html,
+body,
+#app {
+  background-color: #000000 !important;
+  color: var(--lw-text-primary);
+  font-family: var(--lw-font-family);
+}
+
+[data-lw="app-shell"] {
+  position: relative;
+  background-color: var(--lw-bg) !important;
+}
+
+/* Full-shell blurred artwork backdrop (active in Liquid Glass variant) */
+.bui-ambient-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+  opacity: var(--bui-ambient-opacity, 0);
+  transition: opacity 550ms cubic-bezier(0.2, 0.8, 0.3, 1);
+  background: #040406;
+}
+
+.bui-ambient-img {
+  position: absolute;
+  inset: -18%;
+  width: 136%;
+  height: 136%;
+  background-size: cover;
+  background-position: center;
+  filter: blur(78px) saturate(1.7) brightness(0.44);
+  transform: translateZ(0);
+  opacity: 0;
+  transition: opacity 700ms ease;
+}
+
+.bui-ambient-img.is-ready {
+  opacity: 1;
+}
+
+.bui-ambient-tint {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(1000px 640px at 14% 0%, rgb(var(--bui-art-rgb) / 0.22), transparent 62%),
+    radial-gradient(900px 600px at 88% 92%, rgb(var(--bui-art-rgb-2) / 0.18), transparent 62%),
+    linear-gradient(180deg, rgba(0, 0, 0, 0.25) 0%, rgba(0, 0, 0, 0.56) 100%);
+}
+
+/* Keep AppShell middle row above .bui-ambient-backdrop without trapping TitleBar/PlayerDock flyouts */
+[data-lw="app-shell"] > div:has([data-lw="main-stage"]) {
+  position: relative;
+  z-index: 1;
+}
+
+/* Suppress WaveHaze solid backing so Liquid Glass blur actually shows behind drawers */
+:root:not([data-performance="true"]):not([data-bui-glass="off"]) [data-haze-solid] > .haze-backing {
+  display: none !important;
+}
+
+/* ---------- 3. Top Title Bar (Noir / Spotify Chrome + Liquid Glass) ---------- */
+
+[data-lw="title-bar"] {
+  background: var(--bui-chrome-bg) !important;
+  box-shadow: none !important;
+  border-bottom: none !important;
+  backdrop-filter: blur(var(--bui-blur)) saturate(var(--bui-sat));
+  -webkit-backdrop-filter: blur(var(--bui-blur)) saturate(var(--bui-sat));
+}
+
+[data-lw="title-bar"] .title-bar {
+  background: transparent !important;
+  box-shadow: none !important;
+  padding-inline: 8px;
+  gap: 6px;
+}
+
+/* Circular frosted nav pills */
+[data-lw="title-bar"] .bar-btn {
+  width: 32px !important;
+  height: 32px !important;
+  border-radius: 999px !important;
+  background: rgba(255, 255, 255, 0.055) !important;
+  border: 0.5px solid rgba(255, 255, 255, 0.08) !important;
+  box-shadow: var(--bui-glass-highlight-soft) !important;
+  color: rgba(255, 255, 255, 0.74) !important;
+  transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease, transform 120ms ease !important;
+}
+
+[data-lw="title-bar"] .bar-btn:not(:disabled):hover {
+  background: rgba(255, 255, 255, 0.12) !important;
+  border-color: rgba(255, 255, 255, 0.16) !important;
+  color: #ffffff !important;
+}
+
+[data-lw="title-bar"] .bar-btn:not(:disabled):active {
+  transform: scale(0.94);
+}
+
+/* Center Spotify pill search bar cleanly without breaking window drag margins */
+[data-lw="title-bar"] .title-bar > [role="search"] {
+  margin-left: auto !important;
+  width: clamp(210px, 34vw, 450px) !important;
+}
+
+[data-lw="title-bar"] .title-bar > div[data-tauri-drag-region].flex-1 {
+  flex: 0 0 6px !important;
+  min-width: 0 !important;
+  margin-right: auto !important;
+}
+
+[data-lw="title-bar"] .title-search-input,
+[data-lw="title-search"] {
+  height: 36px !important;
+  padding: 0 46px 0 36px !important;
+  border-radius: 999px !important;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.045), rgba(255, 255, 255, 0.015) 60%),
+    rgba(255, 255, 255, 0.065) !important;
+  border: 0.5px solid var(--bui-glass-border) !important;
+  box-shadow: var(--bui-glass-highlight-soft) !important;
+  color: #ffffff !important;
+  font-size: 13px !important;
+  transition: background-color 160ms ease, border-color 160ms ease, box-shadow 160ms ease !important;
+}
+
+[data-lw="title-bar"] .title-search-input::placeholder,
+[data-lw="title-search"]::placeholder {
+  color: rgba(255, 255, 255, 0.50) !important;
+}
+
+[data-lw="title-bar"] .title-search-input:hover:not(:focus),
+[data-lw="title-search"]:hover:not(:focus) {
+  background: rgba(255, 255, 255, 0.095) !important;
+  border-color: var(--bui-glass-border-strong) !important;
+}
+
+[data-lw="title-bar"] .title-search-input:focus,
+[data-lw="title-search"]:focus {
+  background: rgba(28, 28, 32, 0.96) !important;
+  border-color: rgba(255, 255, 255, 0.34) !important;
+  box-shadow: inset 0 0.5px 0 rgba(255, 255, 255, 0.32), 0 0 0 1px rgba(255, 255, 255, 0.14) !important;
+}
+
+/* Search icon inside pill */
+[data-lw="title-bar"] [role="search"] form > :first-child {
+  left: 13px !important;
+}
+
+/* Windows caption controls */
+[data-lw="title-bar"] .win-btn {
+  width: 42px !important;
+  height: var(--lw-titlebar-h, 52px) !important;
+  color: rgba(255, 255, 255, 0.72) !important;
+}
+
+[data-lw="title-bar"] .win-btn:hover {
+  background: rgba(255, 255, 255, 0.08) !important;
+  color: #ffffff !important;
+}
+
+[data-lw="title-bar"] .win-btn.danger:hover {
+  background: #c42b1c !important;
+  color: #ffffff !important;
+}
+
+/* ---------- 4. Spotify 3-Pane Floating Sidebar & Main Stage ---------- */
+
+[data-lw="sidebar"].rail {
+  margin: 2px 0 var(--bui-pane-gap) var(--bui-pane-gap) !important;
+  border-radius: var(--bui-pane-radius) !important;
+  background: var(--bui-panel-bg) !important;
+  border: 0.5px solid var(--bui-glass-border) !important;
+  box-shadow: var(--bui-glass-highlight-soft), 0 12px 34px rgba(0, 0, 0, 0.42) !important;
+  backdrop-filter: blur(var(--bui-blur)) saturate(var(--bui-sat));
+  -webkit-backdrop-filter: blur(var(--bui-blur)) saturate(var(--bui-sat));
+}
+
+:root[data-bui-panes="flush"] [data-lw="sidebar"].rail {
+  margin: 0 !important;
+  border-radius: 0 !important;
+  border: none !important;
+  border-right: 1px solid var(--bui-glass-border) !important;
+  box-shadow: none !important;
+}
+
+[data-lw="sidebar"] .rail-nav {
+  padding: 10px 8px 10px !important;
+}
+
+[data-lw="sidebar-item"] {
+  height: 40px !important;
+  border-radius: 10px !important;
+  color: var(--lw-text-secondary) !important;
+  font-weight: 500;
+  transition: background-color 140ms ease, color 140ms ease, box-shadow 140ms ease !important;
+}
+
+[data-lw="sidebar-item"]:hover {
+  background: rgba(255, 255, 255, 0.055) !important;
+  color: #ffffff !important;
+}
+
+[data-lw="sidebar-item"][data-active="true"] {
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.11), rgba(255, 255, 255, 0.055)) !important;
+  color: #ffffff !important;
+  box-shadow: inset 0 0.5px 0 rgba(255, 255, 255, 0.24), 0 2px 8px rgba(0, 0, 0, 0.22) !important;
+}
+
+[data-lw="sidebar-item"][data-active="true"]::before {
+  background: var(--lw-accent) !important;
+  width: 3px !important;
+  height: 16px !important;
+  border-radius: 999px !important;
+}
+
+[data-lw="sidebar"] .rail-sep,
+[data-lw="sidebar"] .rail-bottom-sep {
+  background: rgba(255, 255, 255, 0.065) !important;
+  margin-block: 8px !important;
+}
+
+/* Main Stage floating panel */
+[data-lw="main-stage"] {
+  margin: 2px var(--bui-pane-gap) var(--bui-pane-gap) var(--bui-pane-gap) !important;
+  border-radius: var(--bui-pane-radius) !important;
+  background: var(--bui-stage-bg) !important;
+  border: 0.5px solid var(--bui-glass-border) !important;
+  box-shadow: var(--bui-glass-highlight-soft) !important;
+}
+
+:root[data-bui-panes="flush"] [data-lw="main-stage"] {
+  margin: 0 !important;
+  border-radius: 0 !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+/* Fullscreen / Immersive Now Playing always fills 100% edge-to-edge */
+[data-lw="app-shell"]:has([data-lw="immersive-player-dock"]) [data-lw="main-stage"] {
+  margin: 0 !important;
+  border-radius: 0 !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+/* Keep static/flex main-stage views above .bui-cover-glow without overriding .absolute NowPlaying or .shell-panels */
+[data-lw="main-stage"] > div:not(.bui-cover-glow):not(.shell-panels):not(.absolute) {
+  position: relative;
+  z-index: 1;
+}
+
+/* ---------- 5. Dynamic CoverGlow (Top Artwork Wash) ---------- */
+
+.bui-cover-glow {
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 360px;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+  border-top-left-radius: inherit;
+  border-top-right-radius: inherit;
+  opacity: 1;
+  transition: opacity 420ms cubic-bezier(0.2, 0.8, 0.3, 1);
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, rgba(0, 0, 0, 0.78) 28%, rgba(0, 0, 0, 0.34) 62%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 0%, rgba(0, 0, 0, 0.78) 28%, rgba(0, 0, 0, 0.34) 62%, transparent 100%);
+}
+
+.bui-cover-glow.is-hidden {
+  opacity: 0;
+}
+
+.bui-cover-glow-art {
+  position: absolute;
+  inset: -32%;
+  background-position: center;
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  filter: blur(88px) saturate(1.55) brightness(0.60);
+  opacity: 0;
+  transform: translateZ(0);
+  transition: opacity 650ms ease;
+}
+
+.bui-cover-glow-art.is-visible {
+  opacity: 0.72;
+}
+
+.bui-cover-glow-tint {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    80% 90% at 30% 0%,
+    rgb(var(--bui-art-rgb) / 0.22),
+    rgb(var(--bui-art-rgb-2) / 0.08) 55%,
+    transparent 85%
+  );
+}
+
+.bui-cover-glow-grain {
+  position: absolute;
+  inset: 0;
+  opacity: 0.55;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='128' height='128'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.032 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* ---------- 6. Bottom Player Dock (Spotify Layout + White Play Disc + Liquid Glass) ---------- */
+
+[data-lw="player-bar"].player-dock {
+  --lw-dock-edge: rgba(255, 255, 255, 0.07);
+  box-shadow: none !important;
+  background: transparent !important;
+  padding-inline: 16px !important;
+}
+
+[data-lw="player-bar"].player-dock > .dock-backdrop {
+  background:
+    linear-gradient(180deg, rgb(var(--bui-art-rgb) / 0.055), transparent 62%),
+    var(--bui-dock-bg) !important;
+  border-top: 0.5px solid var(--bui-glass-border) !important;
+  box-shadow: var(--bui-glass-highlight-soft) !important;
+  backdrop-filter: blur(var(--bui-blur)) saturate(var(--bui-sat)) !important;
+  -webkit-backdrop-filter: blur(var(--bui-blur)) saturate(var(--bui-sat)) !important;
+}
+
+/* Liquid Glass variant floats the player dock like a sleek iOS glass capsule */
+:root[data-lw-theme-variant="liquid"]:not([data-bui-panes="flush"]) [data-lw="player-bar"].player-dock,
+:root[data-bui-skin="liquid"]:not([data-bui-panes="flush"]) [data-lw="player-bar"].player-dock {
+  margin: 0 var(--bui-pane-gap) var(--bui-pane-gap) var(--bui-pane-gap) !important;
+  border-radius: 18px !important;
+  padding-inline: 14px !important;
+}
+
+:root[data-lw-theme-variant="liquid"]:not([data-bui-panes="flush"]) [data-lw="player-bar"].player-dock > .dock-backdrop,
+:root[data-bui-skin="liquid"]:not([data-bui-panes="flush"]) [data-lw="player-bar"].player-dock > .dock-backdrop {
+  border-radius: 18px !important;
+  border: 0.5px solid var(--bui-glass-border) !important;
+  box-shadow: var(--bui-glass-highlight), 0 14px 36px rgba(0, 0, 0, 0.55) !important;
+}
+
+[data-lw="player-bar"] .dock-title {
+  font-size: 13.5px !important;
+  font-weight: 600 !important;
+  letter-spacing: -0.01em;
+  color: #ffffff !important;
+}
+
+[data-lw="player-bar"] .dock-artist {
+  font-size: 12px !important;
+  color: var(--lw-text-secondary) !important;
+}
+
+[data-lw="player-bar"] .dock-cover [data-lw="artwork"] {
+  border-radius: 8px !important;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.14), 0 6px 18px rgba(0, 0, 0, 0.45) !important;
+}
+
+/* Signature White Play Disc */
+[data-lw="player-bar"] .dock-play {
+  width: 36px !important;
+  height: 36px !important;
+  border-radius: 999px !important;
+  background: var(--bui-play-bg) !important;
+  color: var(--bui-play-fg) !important;
+  border: none !important;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.45) !important;
+  transition: transform 150ms cubic-bezier(0.2, 0.8, 0.3, 1), opacity 150ms ease !important;
+}
+
+[data-lw="player-bar"] .dock-play:not(:disabled):hover {
+  transform: scale(1.06) !important;
+}
+
+[data-lw="player-bar"] .dock-play:not(:disabled):active {
+  transform: scale(0.95) !important;
+}
+
+/* Transport & utility glyphs + Spotify active indicator dot */
+[data-lw="player-bar"] .dock-glyph {
+  position: relative;
+  border-radius: 999px !important;
+  color: rgba(255, 255, 255, 0.68) !important;
+  transition: color 140ms ease, transform 140ms ease, background-color 140ms ease !important;
+}
+
+[data-lw="player-bar"] .dock-glyph:not(:disabled):hover {
+  color: #ffffff !important;
+  background: rgba(255, 255, 255, 0.08) !important;
+}
+
+[data-lw="player-bar"] .dock-glyph[aria-pressed="true"] {
+  color: var(--bui-active-dot) !important;
+}
+
+/* Small Spotify dot beneath active Shuffle / Repeat / Panel toggles (skip Like & Mute buttons) */
+[data-lw="player-bar"] .dock-glyph[aria-pressed="true"]:not([aria-label*="Like"]):not([aria-label*="Unlike"]):not([aria-label*="Mute"]):not([aria-label*="Unmute"])::after {
+  content: "";
+  position: absolute;
+  bottom: 2px;
+  left: 50%;
+  width: 4px;
+  height: 4px;
+  border-radius: 999px;
+  transform: translateX(-50%);
+  background: var(--bui-active-dot);
+}
+
+[data-lw="player-bar"] .dock-glyph[aria-label="Unlike"] {
+  color: #ff453a !important;
+}
+
+:root:is([data-lw-theme-variant="spotify"], [data-bui-skin="spotify"]) [data-lw="player-bar"] .dock-glyph[aria-label="Unlike"] {
+  color: #1ED760 !important;
+}
+
+[data-lw="player-bar"] .dock-glyph[aria-label="Unmute"] {
+  color: #ffffff !important;
+}
+
+/* Crisp Spotify Seek & Volume tracks */
+[data-lw="player-bar"] .dock-slider-track {
+  height: 3.5px !important;
+  border-radius: 999px !important;
+  background: rgba(255, 255, 255, 0.20) !important;
+}
+
+[data-lw="player-bar"] .dock-slider-fill {
+  background: var(--bui-seek-fill) !important;
+  transition: background-color 140ms ease;
+}
+
+:root:is([data-lw-theme-variant="spotify"], [data-bui-skin="spotify"]) [data-lw="player-bar"] .dock-slider:hover .dock-slider-fill,
+:root:is([data-lw-theme-variant="spotify"], [data-bui-skin="spotify"]) [data-lw="player-bar"] .dock-slider.active .dock-slider-fill {
+  background: #1ED760 !important;
+}
+
+[data-lw="player-bar"] .dock-slider-thumb {
+  width: 11px !important;
+  height: 11px !important;
+  background: #ffffff !important;
+  opacity: 0;
+  transition: opacity 120ms ease, transform 120ms ease !important;
+}
+
+[data-lw="player-bar"] .dock-slider:hover .dock-slider-thumb,
+[data-lw="player-bar"] .dock-slider.active .dock-slider-thumb,
+[data-lw="player-bar"] .dock-slider:focus-visible .dock-slider-thumb {
+  opacity: 1 !important;
+}
+
+[data-lw="player-bar"] .dock-time {
+  font-size: 11px !important;
+  color: rgba(255, 255, 255, 0.56) !important;
+}
+
+[data-lw="player-bar"] .dock-quality-badge {
+  border-radius: 999px !important;
+  border: 0.5px solid rgba(255, 255, 255, 0.16) !important;
+  background: rgba(255, 255, 255, 0.06) !important;
+  color: rgba(255, 255, 255, 0.80) !important;
+  font-size: 9px !important;
+  letter-spacing: 0.7px !important;
+}
+
+/* ---------- 7. Right Panels (Queue / EQ / Output) ---------- */
+
+[data-lw="queue-panel"],
+[data-lw="equalizer-panel"],
+[data-lw="canvas-panel"] {
+  background: var(--bui-glass-strong) !important;
+  border-left: 0.5px solid var(--bui-glass-border-strong) !important;
+  box-shadow: var(--bui-glass-highlight), -18px 0 48px rgba(0, 0, 0, 0.72) !important;
+  backdrop-filter: blur(var(--bui-blur)) saturate(var(--bui-sat)) !important;
+  -webkit-backdrop-filter: blur(var(--bui-blur)) saturate(var(--bui-sat)) !important;
+  border-top-left-radius: var(--bui-pane-radius);
+  border-bottom-left-radius: var(--bui-pane-radius);
+}
+
+/* ---------- 8. Typography, Artwork Hairlines, Track Rows & Cards ---------- */
+
+[data-lw="home-page"] h1,
+[data-lw="hero-header"] h1,
+[data-lw="settings-page"] h1,
+[data-lw="stats-page"] h1,
+.library-page h1 {
+  font-family: var(--lw-font-display) !important;
+  font-weight: 800 !important;
+  letter-spacing: -0.03em !important;
+}
+
+[data-lw="shelf"] h2,
+[data-lw="home-page"] h2 {
+  font-family: var(--lw-font-display) !important;
+  font-weight: 700 !important;
+  letter-spacing: -0.02em !important;
+}
+
+/* Subtle Apple-Music cover hairline on every square/rounded cover */
+[data-lw="artwork"] {
+  box-shadow: inset 0 0 0 0.5px rgba(255, 255, 255, 0.14);
+}
+
+/* Track rows — crisp hover & active state */
+[data-lw="track-row"] {
+  border-radius: 10px !important;
+  transition: background-color 140ms ease !important;
+}
+
+[data-lw="track-row"]:hover {
+  background: rgba(255, 255, 255, 0.055) !important;
+}
+
+[data-lw="track-row"][data-active="true"] {
+  background: var(--lw-accent-subtle) !important;
+  box-shadow: inset 0 0.5px 0 rgba(255, 255, 255, 0.12);
+}
+
+/* Quick-picks / Jump back in tiles on Home */
+[data-lw="home-page"] .quick-picks-grid > button {
+  background: rgba(255, 255, 255, 0.035) !important;
+  border: 0.5px solid rgba(255, 255, 255, 0.06) !important;
+  border-radius: 10px !important;
+  transition: background-color 160ms ease, border-color 160ms ease !important;
+}
+
+[data-lw="home-page"] .quick-picks-grid > button:hover {
+  background: rgba(255, 255, 255, 0.085) !important;
+  border-color: rgba(255, 255, 255, 0.12) !important;
+}
+
+/* Home Spotlight Hero Card — Liquid Glass surface */
+[data-lw="home-page"] section[aria-labelledby="spotlight-title"] {
+  background:
+    linear-gradient(165deg, rgba(255, 255, 255, 0.055), rgba(255, 255, 255, 0.014) 58%),
+    rgba(24, 24, 28, 0.56) !important;
+  border: 0.5px solid var(--bui-glass-border) !important;
+  border-radius: 18px !important;
+  box-shadow: var(--bui-glass-highlight-soft), 0 16px 40px -14px rgba(0, 0, 0, 0.55) !important;
+}
+
+/* Settings & Stats & Store inset cards */
+[data-lw="plugin-store-card"],
+[data-lw="stats-card"],
+[data-lw="stats-tile"],
+[data-lw="stats-genre-hero"],
+[data-lw="stats-persona"],
+.lw-settings-group-head,
+.lw-settings-group-body {
+  border-color: var(--bui-glass-border) !important;
+}
+
+.lw-settings-group-head {
+  background: rgba(255, 255, 255, 0.048) !important;
+  box-shadow: var(--bui-glass-highlight-soft);
+}
+
+.lw-settings-group-body {
+  background: rgba(255, 255, 255, 0.025) !important;
+}
+
+[data-lw="plugin-store-card"],
+[data-lw="stats-card"],
+[data-lw="stats-tile"] {
+  background:
+    linear-gradient(165deg, rgba(255, 255, 255, 0.042), rgba(255, 255, 255, 0.012) 55%),
+    rgba(22, 22, 26, 0.62) !important;
+  border: 0.5px solid var(--bui-glass-border) !important;
+  border-radius: 16px !important;
+  box-shadow: var(--bui-glass-highlight-soft), 0 12px 28px -12px rgba(0, 0, 0, 0.55) !important;
+}
+
+/* ---------- 9. Menus, Popovers, Context Menu & Modals ---------- */
+
+.lw-flyout-surface,
+[data-lw="context-menu"],
+dialog {
+  background: var(--bui-glass-strong) !important;
+  border: 0.5px solid var(--bui-glass-border-strong) !important;
+  border-radius: 16px !important;
+  box-shadow:
+    var(--bui-glass-highlight),
+    0 24px 64px -16px rgba(0, 0, 0, 0.82),
+    0 4px 14px rgba(0, 0, 0, 0.42) !important;
+  backdrop-filter: blur(28px) saturate(160%) !important;
+  -webkit-backdrop-filter: blur(28px) saturate(160%) !important;
+}
+
+.lw-flyout-surface.lw-has-cascade::before {
+  background: var(--bui-glass-strong) !important;
+  border: 0.5px solid var(--bui-glass-border-strong) !important;
+  box-shadow:
+    var(--bui-glass-highlight),
+    0 24px 64px -16px rgba(0, 0, 0, 0.82) !important;
+}
+
+.lw-menu-row {
+  border-radius: 10px !important;
+}
+
+.lw-menu-row:hover,
+.lw-menu-row:focus-visible,
+.lw-menu-row[data-highlighted="true"] {
+  background: rgba(255, 255, 255, 0.09) !important;
+}
+
+/* ---------- 10. Now Playing, Synced Lyrics & Immersive Dock ---------- */
+
+[data-lw="now-playing"] {
+  background: #060608 !important;
+}
+
+[data-lw="now-playing"] .now-cover {
+  border-radius: 18px !important;
+  box-shadow:
+    0 30px 72px -18px rgba(0, 0, 0, 0.85),
+    0 0 0 0.5px rgba(255, 255, 255, 0.16) !important;
+}
+
+[data-lw="now-playing"] .now-meta h1 {
+  font-family: var(--lw-font-display) !important;
+  font-weight: 800 !important;
+  letter-spacing: -0.03em !important;
+}
+
+[data-lw="lyrics-view"] {
+  --lw-lyric-ink: #ffffff !important;
+}
+
+[data-lw="lyrics-line"][data-active="true"] {
+  text-shadow: 0 0 24px rgba(255, 255, 255, 0.28);
+}
+
+[data-lw="immersive-player-dock"] {
+  background:
+    linear-gradient(165deg, rgba(255, 255, 255, 0.11), rgba(255, 255, 255, 0.025) 58%),
+    rgba(18, 18, 22, 0.62) !important;
+  border: 0.5px solid rgba(255, 255, 255, 0.18) !important;
+  border-radius: 22px !important;
+  box-shadow:
+    inset 0 0.5px 0 rgba(255, 255, 255, 0.45),
+    0 24px 60px -12px rgba(0, 0, 0, 0.78) !important;
+  backdrop-filter: blur(32px) saturate(180%) !important;
+  -webkit-backdrop-filter: blur(32px) saturate(180%) !important;
+}
+
+[data-lw="immersive-player-dock"] .immersive-play {
+  background: #ffffff !important;
+  color: #000000 !important;
+  border-radius: 999px !important;
+}
+
+/* Subtle symmetric spectrum ribbon in Now Playing */
+.bui-np-viz {
+  width: min(260px, 78%);
+  height: 28px;
+  margin-top: 12px;
+  display: block;
+  pointer-events: none;
+  opacity: 0.85;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent);
+}
+
+/* ---------- 11. Mini Player (PiP + Apple Liquid Glass) ---------- */
+
+[data-lw="mini-player"] {
+  background: #060608 !important;
+  border-color: rgba(255, 255, 255, 0.16) !important;
+  box-shadow: inset 0 0.5px 0 rgba(255, 255, 255, 0.30) !important;
+}
+
+[data-lw="mini-player"] .mini-card-shade {
+  background: linear-gradient(
+    to top,
+    rgba(0, 0, 0, 0.92) 0%,
+    rgba(0, 0, 0, 0.68) 38%,
+    transparent 72%
+  ) !important;
+}
+
+[data-lw="mini-player"] .mini-ambient-shade {
+  background:
+    linear-gradient(115deg, rgba(8, 8, 11, 0.56), rgba(14, 14, 18, 0.34)),
+    linear-gradient(to top, rgba(0, 0, 0, 0.45), transparent 75%) !important;
+}
+
+[data-lw="mini-player"] .mini-play {
+  background: #ffffff !important;
+  color: #000000 !important;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45) !important;
+}
+
+[data-lw="mini-player"] .mini-progress-fill {
+  background: var(--lw-accent) !important;
+}
+
+[data-lw="mini-player"] [data-lw="mini-player-lyrics"] {
+  background: rgba(255, 255, 255, 0.10) !important;
+  border: 0.5px solid rgba(255, 255, 255, 0.16) !important;
+  box-shadow: inset 0 0.5px 0 rgba(255, 255, 255, 0.24) !important;
+  border-radius: 10px !important;
+  backdrop-filter: blur(18px) saturate(150%);
+}
+
+/* ---------- 12. Better UI Control Center Popover (iOS Liquid Glass) ---------- */
+
+.bui-cc-popover {
+  position: fixed;
+  right: 16px;
+  bottom: calc(var(--lw-dock-h, 82px) + 12px);
+  z-index: 70;
+  width: 304px;
+  padding: 14px;
+  border-radius: 22px;
+  background:
+    linear-gradient(165deg, rgba(255, 255, 255, 0.085), rgba(255, 255, 255, 0.02) 55%),
+    rgba(20, 20, 24, 0.88);
+  border: 0.5px solid rgba(255, 255, 255, 0.18);
+  box-shadow:
+    inset 0 0.5px 0 rgba(255, 255, 255, 0.45),
+    0 28px 68px -14px rgba(0, 0, 0, 0.86);
+  backdrop-filter: blur(32px) saturate(180%);
+  -webkit-backdrop-filter: blur(32px) saturate(180%);
+  color: #ffffff;
+  font-family: var(--lw-font-family);
+  user-select: none;
+  opacity: 0;
+  transform: translateY(8px) scale(0.97);
+  pointer-events: none;
+  visibility: hidden;
+  transition:
+    opacity 180ms cubic-bezier(0.2, 0.8, 0.3, 1),
+    transform 180ms cubic-bezier(0.2, 0.8, 0.3, 1),
+    visibility 0s linear 180ms;
+}
+
+.bui-cc-popover.is-open {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  pointer-events: auto;
+  visibility: visible;
+  transition:
+    opacity 180ms cubic-bezier(0.2, 0.8, 0.3, 1),
+    transform 180ms cubic-bezier(0.2, 0.8, 0.3, 1),
+    visibility 0s linear 0s;
+}
+
+.bui-cc-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.bui-cc-title {
+  font-size: 13.5px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: #ffffff;
+}
+
+.bui-cc-sub {
+  font-size: 11px;
+  color: #8e8e93;
+  margin-top: 1px;
+}
+
+.bui-cc-close {
+  appearance: none;
+  border: 0.5px solid rgba(255, 255, 255, 0.10);
+  background: rgba(255, 255, 255, 0.08);
+  color: rgba(255, 255, 255, 0.78);
+  width: 24px;
+  height: 24px;
+  border-radius: 999px;
+  font-size: 11px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background-color 140ms ease, color 140ms ease;
+}
+
+.bui-cc-close:hover {
+  background: rgba(255, 255, 255, 0.16);
+  color: #ffffff;
+}
+
+.bui-cc-label {
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.52);
+  margin-bottom: 6px;
+}
+
+/* Segmented 2x2 Skin Picker */
+.bui-cc-skins {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 5px;
+  padding: 4px;
+  border-radius: 14px;
+  background: rgba(0, 0, 0, 0.36);
+  border: 0.5px solid rgba(255, 255, 255, 0.07);
+  margin-bottom: 12px;
+}
+
+.bui-cc-skin-btn {
+  appearance: none;
+  border: none;
+  border-radius: 10px;
+  padding: 7px 10px;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.72);
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  transition: background-color 140ms ease, color 140ms ease, box-shadow 140ms ease;
+}
+
+.bui-cc-skin-btn:hover {
+  background: rgba(255, 255, 255, 0.06);
+  color: #ffffff;
+}
+
+.bui-cc-skin-btn.active {
+  background: #ffffff;
+  color: #000000;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+}
+
+:root:is([data-lw-theme-variant="spotify"], [data-bui-skin="spotify"]) .bui-cc-skin-btn.active {
+  background: #1ED760;
+  color: #000000;
+}
+
+.bui-cc-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 999px;
+  flex-shrink: 0;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+}
+
+.bui-cc-skin-btn.active .bui-cc-dot {
+  border-color: rgba(0, 0, 0, 0.25);
+}
+
+.bui-cc-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 4px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 0.5px solid rgba(255, 255, 255, 0.07);
+}
+
+.bui-cc-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 7px 8px;
+  border-radius: 10px;
+}
+
+.bui-cc-row-title {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #ffffff;
+}
+
+.bui-cc-row-desc {
+  font-size: 10.5px;
+  color: #8e8e93;
+}
+
+/* Minimal iOS White Switch (40x24) */
+.bui-switch {
+  appearance: none;
+  position: relative;
+  width: 40px;
+  height: 24px;
+  border-radius: 999px;
+  border: none;
+  padding: 0;
+  flex-shrink: 0;
+  cursor: pointer;
+  background: rgba(255, 255, 255, 0.16);
+  transition: background-color 160ms ease;
+}
+
+.bui-switch[aria-checked="true"] {
+  background: #ffffff;
+}
+
+:root:is([data-lw-theme-variant="spotify"], [data-bui-skin="spotify"]) .bui-switch[aria-checked="true"] {
+  background: #1ED760;
+}
+
+.bui-switch-knob {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 18px;
+  height: 18px;
+  border-radius: 999px;
+  background: #ffffff;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.35);
+  transition: transform 160ms cubic-bezier(0.2, 0.8, 0.3, 1), background-color 160ms ease;
+}
+
+.bui-switch[aria-checked="true"] .bui-switch-knob {
+  transform: translateX(16px);
+  background: #000000;
+}
+
+.bui-cc-foot {
+  margin-top: 10px;
+  font-size: 10.5px;
+  color: rgba(255, 255, 255, 0.45);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* ---------- 13. Reduced Motion & Performance Guards ---------- */
+
+:root[data-reduced-motion] .bui-cover-glow,
+:root[data-reduced-motion] .bui-cover-glow-art,
+:root[data-reduced-motion] .bui-ambient-backdrop,
+:root[data-reduced-motion] .bui-ambient-img,
+:root[data-reduced-motion] .bui-cc-popover,
+:root[data-reduced-motion] .bui-switch-knob {
+  transition: none !important;
+  animation: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bui-cover-glow,
+  .bui-cover-glow-art,
+  .bui-ambient-backdrop,
+  .bui-ambient-img,
+  .bui-cc-popover,
+  .bui-switch-knob {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+:root[data-performance="true"] .bui-ambient-backdrop,
+:root[data-performance="true"] .bui-cover-glow {
+  display: none !important;
+}
+
+:root[data-performance="true"] [data-lw="sidebar"],
+:root[data-performance="true"] [data-lw="title-bar"],
+:root[data-performance="true"] [data-lw="player-bar"] > .dock-backdrop,
+:root[data-performance="true"] [data-lw="queue-panel"],
+:root[data-performance="true"] [data-lw="equalizer-panel"],
+:root[data-performance="true"] [data-lw="immersive-player-dock"],
+:root[data-performance="true"] .bui-cc-popover {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
