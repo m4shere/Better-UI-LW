@@ -1,4 +1,4 @@
-// Better UI (better-ui-lw) — v1.0.0
+// Better UI (better-ui-lw) — v1.0.1
 // Runs as `new Function('LastWave', 'pluginId', code)`; returns a cleanup function.
 
 const ID = typeof pluginId === 'string' && pluginId ? pluginId : 'better-ui-lw';
@@ -553,7 +553,7 @@ function ensureControlCenter() {
   const hint = document.createElement('span');
   hint.textContent = 'Toggle menu: Alt+B';
   const ver = document.createElement('span');
-  ver.textContent = 'v1.0.0';
+  ver.textContent = 'v1.0.1';
   foot.append(hint, ver);
 
   el.append(head, skinLabel, skinsGrid, optsLabel, rows, foot);

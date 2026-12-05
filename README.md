@@ -6,11 +6,24 @@ Created by [m4shere](https://github.com/m4shere).
 
 ## Install
 
-1. Open LastWave Desktop and go to **Settings → Plugins → Install Local Plugin**.
-2. Choose **Choose Folder** and select this `Better-UI-LW` folder (containing `manifest.json`).
-3. Click **Install & Activate**.
-
 Requires LastWave Desktop `3.0.0` or newer (`apiVersion: 1`).
+
+### Official Plugin Store (Recommended)
+
+1. Open **LastWave Desktop** and go to **Settings → Plugins**.
+2. In the **Discover** or **Themes** tab, search for **Better UI** (or `@m4shere`) — click **Refresh** if it isn't listed yet.
+3. Click **Install** (or pick any variant pill directly on the card to install and activate it).
+
+### Install from GitHub
+
+1. In **Plugins**, click **Install from GitHub**.
+2. Enter `m4shere/Better-UI-LW` and click **Install Plugin**.
+
+### Manual Local Install
+
+1. Download or clone `https://github.com/m4shere/Better-UI-LW` (containing `manifest.json`, `theme.css`, and `theme.js`).
+2. In **Plugins**, click **Install Local** → **Choose Folder**, then select the `Better-UI-LW` folder.
+3. Click **Install & Activate**.
 
 ## Features
 

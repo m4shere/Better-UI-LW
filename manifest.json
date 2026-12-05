@@ -2,7 +2,7 @@
   "id": "better-ui-lw",
   "name": "Better UI",
   "type": "theme",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "apiVersion": 1,
   "minAppVersion": "3.0.0",
   "author": {
@@ -22,7 +22,7 @@
     "custom-ui",
     "icon-pack"
   ],
-  "previews": [],
+  "previews": ["theme-thumbnail.jpg"],
   "swatch": ["#000000", "#0d0d0f", "#ffffff", "#1c1c1e"],
   "variants": [
     {
@@ -46,7 +46,7 @@
       "swatch": ["#000000", "#08080a", "#ffffff"]
     }
   ],
-  "updatedAt": "2026-12-04",
+  "updatedAt": "2026-12-05",
   "entry": "theme.css",
   "script": "theme.js"
 }
