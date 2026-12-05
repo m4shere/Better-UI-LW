@@ -1,5 +1,7 @@
 # Better UI (`better-ui-lw`)
 
+![Preview](theme-thumbnail.jpg)
+
 A sleek dark theme plugin for **LastWave Desktop (3.0.0+)** combining a pure-black canvas, Apple Music iOS-style liquid glass morphism, and Spotify's clean floating three-pane desktop layout.
 
 Created by [m4shere](https://github.com/m4shere).
